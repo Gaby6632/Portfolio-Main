@@ -1,6 +1,14 @@
 
 import type { Metadata } from 'next';
 import { GoogleAnalytics } from '@next/third-parties/google';
+import type { Viewport } from 'next';
+
+export const viewport: Viewport = {
+  width: 'device-width',
+  initialScale: 1,
+  maximumScale: 1,
+  userScalable: false,
+};
 
 import './globals.css';
 import Navbar from '@/components/Navbar';
