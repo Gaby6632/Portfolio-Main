@@ -45,7 +45,7 @@ export default function Footer() {
         </div>
       </div>
       {/* <p className="mt-10 text-center text-sm text-muted">© {new Date().getFullYear()} YourName. All rights reserved.</p> */}
-      <p className="mt-10 text-center text-sm text-muted">© 2026 Your Name. All rights reserved.</p>
+      <p className="mt-10 text-center text-sm text-muted">© 2026 Gabriel I. Joian. All rights reserved.</p>
     </footer>
   );
 }
