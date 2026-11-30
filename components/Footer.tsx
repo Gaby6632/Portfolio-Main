@@ -22,6 +22,7 @@ export default function Footer() {
           <ul>
             <li className={item}><Link href="/">Main page</Link></li>
             <li className={item}><Link href="/tutorials">Tutorials</Link></li>
+            <li className={item}><Link href="/howitworks">Terms and Conditions</Link></li>
             <li className={item}><Link href="/services">Services</Link></li>
             <li className={item}><Link href="/about">About me</Link></li>
             <li className={item}><Link href="/contact">Contact Me</Link></li>
@@ -29,11 +30,11 @@ export default function Footer() {
           </ul>
         </div>
         <div>
-          <h4 className={title}>Links</h4>
+          <h4 className={title}>Other Links</h4>
           <ul>
-            <li className={item}><a href="#">Link 1</a></li>
-            <li className={item}><a href="#">Link 2</a></li>
-            <li className={item}><a href="#">Link 3</a></li>
+            <li className={item}><a href="https://www.freelancer.com/about/terms">Freelancer.com T&C</a></li>
+            <li className={item}><a href="/contact">Request a Free Demo</a></li>
+            {/*<li className={item}><a href="#">Link 3</a></li>*/}
           </ul>
         </div>
         <div>
