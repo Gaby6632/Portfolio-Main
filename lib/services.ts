@@ -16,7 +16,7 @@ export const services: Service[] = [
     description2: 'We handle the technical infrastructure, monitoring, backups, maintenance and small content changes so you can focus on running your business instead of worrying about servers, databases and website updates.',
     image: hmImg,
     orderUrl: 'https://www.freelancer.com/service/web_services/hosting-and-maintenance?sb=t',
-    prices: { GBP: 35, USD: 45.6, EUR: 41.93, RON: 223.81 },
+    prices: { GBP: 35, USD: 45.58, EUR: 41.94, RON: 224.23 },
     priceSuffix: '/ month',
   },
 
@@ -36,7 +36,7 @@ export const services: Service[] = [
     description2: 'Your website will be designed around your business, work smoothly on phones and computers, and give potential customers an easy way to contact or book with you.',
     image: starterImg,
     orderUrl: 'https://www.freelancer.com/service/web_development/starter-website?sb=t',
-    prices: { GBP: 100, USD: 130.4, EUR: 119.75, RON: 636.63 },
+    prices: { GBP: 100, USD: 130.23, EUR: 119.84, RON: 640.66 },
   },
 
   { title: 'Growth Website',
@@ -46,7 +46,7 @@ export const services: Service[] = [
     description2: 'It’s a strong choice for businesses that want customers to discover their services, understand what they offer and easily get in touch or make a booking.',
     image: growthImg,
     orderUrl: 'https://www.freelancer.com/service/website_design/growth-website?sb=t',
-    prices: { GBP: 120, USD: 156.47, EUR: 143.71, RON: 767.55 },
+    prices: { GBP: 120, USD: 156.27, EUR: 143.80, RON: 768.79},
   },
 
   { title: 'Business Website',
@@ -56,7 +56,7 @@ export const services: Service[] = [
     description2: 'With up to ten pages, full SEO optimisation, Google Maps integration, analytics, advanced performance work and custom functionality, the Business Website gives you the flexibility to build a serious online platform around your business.',
     image: businessImg,
     orderUrl: 'https://www.freelancer.com/service/web_development/business-website?sb=t',
-    prices: { GBP: 150, USD: 195.59, EUR: 179.63, RON: 959.44 },
+    prices: { GBP: 240, USD: 312.55, EUR: 287.61, RON: 1537.58 },
   }
 
 
