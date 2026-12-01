@@ -1,49 +1,29 @@
-// import { services } from '@/lib/services';
-// import { h1 } from '@/lib/ui';
-// import Image from 'next/image'
+'use client';
 
-// export default function Services() {
-//   return (
-//     <section className="container-x min-h-[70vh] py-16">
-//       <h1 className={h1}>Services</h1>
-//       <div className="mt-5 grid gap-8">
-//         {services.map((s) => (
-//           <article key={s.title} className="grid gap-10 rounded-[18px] border border-line bg-surface p-4 md:grid-cols-2">
-//             <Image
-//               src={s.image}
-//               alt={s.title}
-//               width={600}
-//               height={400}
-//               className="order-first h-56 w-full rounded-xl object-cover md:order-0 md:h-full"
-//             />
-//             <div className="flex flex-col items-start">
-//               <h2 className="mb-3 text-3xl font-bold">{s.title}</h2>
-//               <h5 className="mb-3 text-1xl font-bold">{s.highlight}</h5>
-//               <p className="mb-6 text-muted">{s.description}</p>
-//               <p className="mb-6 text-muted">{s.description2}</p>
-//               <a
-//                 href={s.orderUrl}
-//                 target="_blank"
-//                 rel="noopener noreferrer"
-//                 className="mt-auto self-end rounded-[10px] border-2 border-accent bg-accent px-7 py-2.5 font-semibold text-white transition hover:-translate-y-0.5 hover:bg-transparent hover:text-accent hover:shadow-lg hover:shadow-accent/25"
-//               >
-//                 Order
-//               </a>
-//             </div>
-//           </article>
-//         ))}
-//       </div>
-//     </section>
-//   );
-// }
-
-
-
-import { services } from '@/lib/services';
+import { useState } from 'react';
+import { services, type Currency } from '@/lib/services';
 import { h1 } from '@/lib/ui';
 import Image from 'next/image';
 
+const currencyLocales: Record<Currency, string> = {
+  GBP: 'en-GB',
+  USD: 'en-US',
+  EUR: 'de-DE',
+  RON: 'ro-RO',
+};
+
+function formatPrice(amount: number, currency: Currency) {
+  return new Intl.NumberFormat(currencyLocales[currency], {
+    style: 'currency',
+    currency,
+    minimumFractionDigits: 0,
+    maximumFractionDigits: 2,
+  }).format(amount);
+}
+
 export default function Services() {
+  const [currency, setCurrency] = useState<Currency>('GBP');
+
   return (
     <section className="container-x min-h-[70vh] py-12 sm:py-16 lg:py-20">
       {/* Header */}
@@ -54,16 +34,37 @@ export default function Services() {
             Fixed-price packages built for speed, clarity, and zero surprises.
           </p>
         </div>
+
+        <div className="flex flex-col gap-2 sm:flex-row sm:items-center md:ml-auto">
+          <label
+            htmlFor="services-currency"
+            className="font-mono text-xs uppercase tracking-widest text-muted"
+          >
+            Prices in
+          </label>
+          <select
+            id="services-currency"
+            value={currency}
+            onChange={(event) => setCurrency(event.target.value as Currency)}
+            className="rounded-lg border border-line bg-surface px-3 py-2 text-sm text-black outline-none focus:border-accent"
+          >
+            <option value="GBP">£ GBP</option>
+            <option value="USD">$ USD</option>
+            <option value="EUR">€ EUR</option>
+            <option value="RON">RON — Romanian leu</option>
+          </select>
+        </div>
+
         <span className="font-mono text-xs uppercase tracking-widest text-muted">
           0{services.length} Packages Available
         </span>
       </div>
 
-      {/* Tabel Head */}
+      {/* Table Head */}
       <div className="hidden grid-cols-12 gap-5 border-b border-line pb-3 font-mono text-xs uppercase tracking-wider text-muted lg:grid">
         <div className="col-span-1">No.</div>
         <div className="col-span-3">Preview</div>
-        <div className="col-span-6">Service & Scope</div>
+        <div className="col-span-6">Service &amp; Scope</div>
         <div className="col-span-2 text-right">Action</div>
       </div>
 
@@ -73,14 +74,14 @@ export default function Services() {
             key={s.title}
             className="group grid grid-cols-1 gap-6 py-8 transition-colors duration-200 hover:bg-surface/40 lg:grid-cols-12 lg:items-center lg:px-2"
           >
-            {/* 01. Number */}
+            {/* Number */}
             <div className="flex items-center justify-start lg:col-span-1 lg:block">
               <span className="font-mono text-sm font-semibold text-muted">
                 {String(index + 1).padStart(2, '0')}
               </span>
             </div>
 
-            {/* 02. Image */}
+            {/* Image */}
             <div className="relative aspect-video w-full overflow-hidden rounded-lg bg-black/5 lg:col-span-3 lg:aspect-[16/10]">
               <Image
                 src={s.image}
@@ -91,7 +92,7 @@ export default function Services() {
               />
             </div>
 
-            {/* 03. Title, Highlight & Descriptions */}
+            {/* Title, Highlight & Descriptions */}
             <div className="lg:col-span-6 lg:pl-3 lg:pr-4">
               <div className="flex flex-wrap items-baseline gap-3">
                 <h2 className="text-2xl font-bold tracking-tight text-black sm:text-3xl">
@@ -104,7 +105,6 @@ export default function Services() {
                 )}
               </div>
 
-              {/* Highlight on mobile */}
               {s.highlight && (
                 <p className="mt-1 text-xs font-semibold text-accent-soft lg:hidden">
                   {s.highlight}
@@ -117,8 +117,17 @@ export default function Services() {
               </div>
             </div>
 
-            {/* Order Btn */}
-            <div className="flex items-end justify-start pt-4 lg:col-span-2 lg:justify-end lg:self-stretch lg:pt-0">
+            {/* Price and Order button */}
+            <div className="flex flex-col items-start justify-center gap-3 pt-4 lg:col-span-2 lg:items-end lg:self-stretch lg:pt-0">
+              <p className="text-xl font-bold tracking-tight text-accent">
+                {formatPrice(s.prices[currency], currency)}
+                {s.priceSuffix && (
+                  <span className="ml-1 text-sm font-normal text-muted">
+                    {s.priceSuffix}
+                  </span>
+                )}
+              </p>
+
               <a
                 href={s.orderUrl}
                 target="_blank"

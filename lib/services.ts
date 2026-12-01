@@ -5,7 +5,9 @@ import starterImg from '@/app/assets/startedImg.png'
 import growthImg from '@/app/assets/growthImg.png'
 import businessImg from '@/app/assets/businessImg.png'
 
-export type Service = { title: string; highlight: string; bold: string; description: string; description2: string; image: StaticImageData; orderUrl: string };
+export type Service = { title: string; highlight: string; bold: string; description: string; description2: string; image: StaticImageData; orderUrl: string; prices: Record<Currency, number>; priceSuffix?: string; };
+
+export type Currency = 'GBP' | 'USD' | 'EUR' | 'RON';
 
 export const services: Service[] = [
 
@@ -13,8 +15,19 @@ export const services: Service[] = [
     description: 'Hosting & Maintenance is a fully managed service for businesses that want their website taken care of after development.',
     description2: 'We handle the technical infrastructure, monitoring, backups, maintenance and small content changes so you can focus on running your business instead of worrying about servers, databases and website updates.',
     image: hmImg,
-    orderUrl: 'https://www.freelancer.com/service/web_services/hosting-and-maintenance?sb=t'
+    orderUrl: 'https://www.freelancer.com/service/web_services/hosting-and-maintenance?sb=t',
+    prices: { GBP: 35, USD: 45.6, EUR: 41.93, RON: 223.81 },
+    priceSuffix: '/ month',
   },
+
+  // { title: 'Service title',
+  //   highlight: '',
+  //   bold: '',
+  //   description: '',
+  //   description2: '',
+  //   image: hmImg,
+  //   orderUrl: '#'
+  // },
 
   { title: 'Starter Website',
     highlight: 'A professional one-page website designed to get your business online quickly.',
@@ -22,7 +35,8 @@ export const services: Service[] = [
     description: 'Starter Website is ideal for small businesses, restaurants, cafés, barbers, hair stylists, tradespeople, local services, freelancers, and anyone who needs a professional online presence without the cost and complexity of a large website.',
     description2: 'Your website will be designed around your business, work smoothly on phones and computers, and give potential customers an easy way to contact or book with you.',
     image: starterImg,
-    orderUrl: 'https://www.freelancer.com/service/web_development/starter-website?sb=t'
+    orderUrl: 'https://www.freelancer.com/service/web_development/starter-website?sb=t',
+    prices: { GBP: 100, USD: 130.4, EUR: 119.75, RON: 636.63 },
   },
 
   { title: 'Growth Website',
@@ -31,7 +45,8 @@ export const services: Service[] = [
     description: 'Growth Website is designed for businesses that need more than a simple landing page. With up to three pages, advanced SEO, analytics, a sitemap and a modern development framework, this package gives your business a more established and professional presence online.',
     description2: 'It’s a strong choice for businesses that want customers to discover their services, understand what they offer and easily get in touch or make a booking.',
     image: growthImg,
-    orderUrl: 'https://www.freelancer.com/service/website_design/growth-website?sb=t'
+    orderUrl: 'https://www.freelancer.com/service/website_design/growth-website?sb=t',
+    prices: { GBP: 120, USD: 156.47, EUR: 143.71, RON: 767.55 },
   },
 
   { title: 'Business Website',
@@ -40,7 +55,8 @@ export const services: Service[] = [
     description: 'Business Website is our most comprehensive standard website package. It’s designed for businesses that need multiple pages, advanced optimisation and custom functionality rather than a basic online presence.',
     description2: 'With up to ten pages, full SEO optimisation, Google Maps integration, analytics, advanced performance work and custom functionality, the Business Website gives you the flexibility to build a serious online platform around your business.',
     image: businessImg,
-    orderUrl: 'https://www.freelancer.com/service/web_development/business-website?sb=t'
+    orderUrl: 'https://www.freelancer.com/service/web_development/business-website?sb=t',
+    prices: { GBP: 150, USD: 195.59, EUR: 179.63, RON: 959.44 },
   }
 
 
