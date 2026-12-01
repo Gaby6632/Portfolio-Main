@@ -6,8 +6,8 @@ export const btnOutline = `${base} bg-transparent text-accent hover:bg-accent ho
 export const linkBtn = 'inline-flex items-center gap-2 font-semibold text-accent transition-all duration-200 hover:text-accent-soft hover:gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent focus-visible:ring-offset-2 focus-visible:ring-offset-ink';
 
 // Variants for the "Get Started" section
-export const btnFillDark = `${base} bg-accent text-on-accent shadow-sm hover:bg-white/30 hover:text-paper hover:border-accent-soft hover:shadow-md`;
-export const btnOutlineDark = `${base} border-paper-dim bg-white/30 text-paper hover:border-accent hover:bg-accent hover:text-on-accent`;
+export const btnFillDark = `${base} bg-accent text-on-accent shadow-sm hover:bg-white/30 hover:border-accent-soft hover:shadow-md`;
+export const btnOutlineDark = `${base} border-paper-dim bg-white/30 text-on-accent hover:border-accent hover:bg-accent`;
 
 // Typography
 export const h1 = 'mb-6 text-4xl font-bold leading-[1.1] tracking-tight text-paper sm:text-5xl md:text-6xl lg:text-7xl';

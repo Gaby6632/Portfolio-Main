@@ -254,7 +254,10 @@ export default function ChatWidget() {
         }`}
       >
         <div className="flex items-center justify-between border-b border-line px-4 py-3.5 font-semibold">
-          <span>AI Assistant</span>
+          <div className="">
+            <span>AI Assistant</span>
+            <p className="text-gray-500 text-[10px]">AI can make mistakes. Contact Gabriel for payment & service details.</p>
+          </div>
           <button aria-label="Close chat" onClick={closeChat} className="rounded-full bg-gray-200 p-2 text-lg">
             <FaChevronDown />
           </button>

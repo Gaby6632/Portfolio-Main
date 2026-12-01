@@ -4,6 +4,8 @@ import { btnFill, linkBtn, btnFillDark, btnOutlineDark, h1, h2, iconGH, iconLI }
 import { FaArrowRight, FaGithub } from 'react-icons/fa';
 import { FaLinkedinIn } from "react-icons/fa6";
 import headerImg from "./assets/imgs/headerImg.png"
+import GetStartedImage from "./assets/getstartedimg.png";
+
 
 export default function Home() {
   return (
@@ -55,10 +57,8 @@ export default function Home() {
 
           <img
             className="order-first max-h-96 w-full object-cover md:order-none md:max-h-[600px]"
-            // rounded-2xl bg-accent-soft p-1 outline-1 outline-white
-            // src="https://placehold.co/500x600?text=Your+Photo"
             src={headerImg.src}
-            alt="Your photo"
+            alt="Image"
           />
         </div>
       </section>
@@ -116,15 +116,38 @@ export default function Home() {
         </div>
         <SkillsCarousel />
       </section>
-      
+
       {/* 4. Get Started */}
-      <section className="relative isolate overflow-hidden bg-[#cdced291] py-32 text-center">
+      <section className="relative isolate overflow-hidden bg-neutral-950 py-20 text-center md:py-32">
+        <img
+          src={GetStartedImage.src}
+          alt="Image"
+          className="pointer-events-none absolute inset-0 -z-20 h-full w-full object-cover object-center"
+        />
+
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 -z-10 bg-black/65"
+        />
+
+        <div className="container-x relative z-10 px-4 sm:px-6">
+          <h2 className="text-3xl font-extrabold tracking-tight text-white sm:text-4xl md:text-6xl">
+            Get Started
+          </h2>
+          <div className="mt-6 flex flex-wrap justify-center gap-4">
+            <Link href="/hire-me" className={btnFillDark}>Hire Me</Link>
+            <Link href="/services" className={btnOutlineDark}>Services</Link>
+          </div>
+        </div>
+      </section>
+
+      {/*<section className="relative isolate overflow-hidden bg-[#cdced291] py-32 text-center">
         <span className="absolute -top-20 left-[6%] -z-20 size-[340px] rounded-full bg-red-500 opacity-85 blur-[80px]" />
         <span className="absolute -bottom-24 left-[30%] -z-20 size-[340px] rounded-full bg-blue-500 opacity-85 blur-[80px]" />
         <span className="absolute -top-16 right-[30%] -z-20 size-[340px] rounded-full bg-yellow-400 opacity-85 blur-[80px]" />
         <span className="absolute -bottom-20 right-[6%] -z-20 size-[340px] rounded-full bg-green-500 opacity-85 blur-[80px]" />
         {/* cloud layer */}
-        <span className="absolute inset-0 -z-10 bg-white/5 bg-[radial-gradient(ellipse_280px_140px_at_15%_30%,rgba(255,255,255,.16),transparent_70%),radial-gradient(ellipse_340px_160px_at_45%_75%,rgba(255,255,255,.14),transparent_70%),radial-gradient(ellipse_300px_150px_at_75%_25%,rgba(255,255,255,.16),transparent_70%),radial-gradient(ellipse_260px_130px_at_90%_80%,rgba(255,255,255,.12),transparent_70%)] backdrop-blur-[28px]" />
+        {/*<span className="absolute inset-0 -z-10 bg-white/5 bg-[radial-gradient(ellipse_280px_140px_at_15%_30%,rgba(255,255,255,.16),transparent_70%),radial-gradient(ellipse_340px_160px_at_45%_75%,rgba(255,255,255,.14),transparent_70%),radial-gradient(ellipse_300px_150px_at_75%_25%,rgba(255,255,255,.16),transparent_70%),radial-gradient(ellipse_260px_130px_at_90%_80%,rgba(255,255,255,.12),transparent_70%)] backdrop-blur-[28px]" />
         <div className="container-x">
           <h2 className="text-4xl font-extrabold text-white md:text-6xl">Get Started</h2>
           <div className="mt-6 flex flex-wrap justify-center gap-4">
@@ -132,7 +155,7 @@ export default function Home() {
             <Link href="/services" className={btnOutlineDark}>Services</Link>
           </div>
         </div>
-      </section>
+      </section>*/}
     </>
   );
 }
