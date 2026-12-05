@@ -34,6 +34,7 @@ export default function Footer() {
           <ul>
             <li className={item}><a href="https://www.freelancer.com/about/terms">Freelancer.com T&C</a></li>
             <li className={item}><a href="/contact">Request a Free Demo</a></li>
+            <li className={item}><a href="https://www.escrow.com/" title="Payments are securely processed through Freelancer.com's escrow system.">Escrow.com</a></li>
             {/*<li className={item}><a href="#">Link 3</a></li>*/}
           </ul>
         </div>

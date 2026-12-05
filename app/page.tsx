@@ -97,6 +97,11 @@ export default function Home() {
               maintainable and built around real-world needs.
             </p>
 
+            <div className='bg-gray-300/20 rounded-2xl outline-1 outline-accent text-white/75 px-5 py-4 mt-5'>
+              <h2 className='font-bold'>Secure Payments</h2>
+              <p>All payments are handled exclusively through <a className='text-[#5277B8] hover:underline' href="https://www.freelancer.com">Freelancer.com</a>, using its secure <a className='text-[#5277B8] hover:underline' href="https://www.escrow.com/">Escrow</a> system to protect both parties until the agreed work is completed and delivered.</p>
+            </div>
+
             <Link
               href="/about"
               className="mt-6 inline-flex items-center gap-2 font-semibold text-[#A0AD8A] transition-colors hover:text-white"

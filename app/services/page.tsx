@@ -95,6 +95,9 @@ export default function Services() {
             {/* Title, Highlight & Descriptions */}
             <div className="lg:col-span-6 lg:pl-3 lg:pr-4">
               <div className="flex flex-wrap items-baseline gap-3">
+                <h2 className='text-2xl font-bold tracking-tight text-accent sm:text-3xl'>
+                  {s.titlehighlight}
+                </h2>
                 <h2 className="text-2xl font-bold tracking-tight text-black sm:text-3xl">
                   {s.title}
                 </h2>
