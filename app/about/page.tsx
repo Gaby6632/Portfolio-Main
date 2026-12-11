@@ -43,8 +43,8 @@ export default function About() {
       {/* Introduction */}
       <section className="mx-auto max-w-4xl">
         <h1 className="max-w-3xl text-4xl font-bold leading-tight tracking-tight text-paper md:text-6xl">
-          I&apos;m Gabriel, a developer interested in building things with
-          <span className="font-serif text-accent"> technology.</span>
+          I&apos;m Gabriel, a web developer focused on creating modern, functional, and engaging
+          <span className="font-serif text-accent"> websites.</span>
         </h1>
 
         <p className="mt-8 max-w-2xl text-base leading-8 text-paper-dim md:text-lg">

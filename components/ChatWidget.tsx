@@ -264,7 +264,13 @@ export default function ChatWidget() {
         </div>
 
         <div className="flex flex-1 flex-col gap-4 overflow-y-auto p-4">
-          <div className="wrap-break-word">Hi! Ask me anything about my services or work.</div>
+          <div className="wrap-break-word">
+            Hi! Ask me anything about Gabriel&apos;s services or work.
+            <div className="w-full h-px bg-gray-300/70 mx-auto mt-1" />
+            {/* <span className="text-[12px] text-muted"> The AI Assistant can make mistakes. Verify important details with Gabriel.</span> */}
+          </div>
+          
+
           {messages.map((m, i) =>
             m.role === 'user' ? (
               <div key={i} className="max-w-[85%] self-end whitespace-pre-wrap wrap-break-word rounded-2xl bg-[#eef2f7] px-3.5 py-2.5">
